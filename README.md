@@ -1,66 +1,112 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# CokroTani: Sistem Monitoring & Keputusan Distribusi Pupuk Jawa Timur
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+[![Laravel Version](https://img.shields.io/badge/Laravel-11.0-red.svg)](https://laravel.com)
+[![PHP Version](https://img.shields.io/badge/PHP-%3E%3D%208.2-blue.svg)](https://php.net)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-## About Laravel
+**CokroTani** adalah platform Sistem Pendukung Keputusan (SPK) dan monitoring distribusi pupuk bersubsidi (Urea & NPK) di Provinsi Jawa Timur. Platform ini dirancang untuk memfasilitasi kolaborasi antara Dinas Pertanian Provinsi Jawa Timur dengan 38 Dinas Pertanian Kabupaten/Kota dalam memantau produktivitas pangan (Padi, Jagung, Kedelai) serta menentukan prioritas wilayah penerima alokasi pupuk tambahan menggunakan integrasi metode **AHP (Analytic Hierarchy Process)** dan **TOPSIS (Technique for Order of Preference by Similarity to Ideal Solution)**.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 🚀 Fitur Utama
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+1. **Sistem Pendukung Keputusan (SPK) Terintegrasi**:
+   - Menggunakan **AHP** untuk perhitungan bobot kriteria secara fleksibel.
+   - Menggunakan **TOPSIS** untuk menentukan peringkat kabupaten/kota penerima prioritas alokasi pupuk tambahan berdasarkan kedekatan solusi ideal.
+   - Menyediakan fitur simulasi perhitungan independen maupun kalkulasi data real.
+2. **Peta GIS Interaktif (Geographic Information System)**:
+   - Visualisasi sebaran hasil panen komoditas di Jawa Timur berbasis peta spasial menggunakan **Leaflet.js** dan **OpenStreetMap**.
+   - Dilengkapi grafik interaktif **Chart.js** untuk analisis visual Top 5 kabupaten/kota dengan produksi pangan tertinggi.
+3. **Manajemen Pengguna Multi-Role**:
+   - **Admin Provinsi**: Mengelola persetujuan akun, menginput alokasi pupuk awal, mengelola bobot kriteria AHP, dan mengevaluasi ranking akhir.
+   - **Admin Wilayah**: Menginput luas lahan, total produksi panen komoditas pangan, serta mencatat realisasi penyerapan pupuk di masing-masing kabupaten/kota.
+4. **Artikel & Edukasi Tani**:
+   - Sistem manajemen artikel/blog terintegrasi bagi admin provinsi untuk menyebarkan berita, teknologi pertanian, dan kebijakan subsidi terbaru.
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## 🛠️ Stack Teknologi
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+- **Backend**: Laravel 11.0 (PHP >= 8.2)
+- **Frontend & Styling**: Tailwind CSS, Alpine.js
+- **Autentikasi**: Laravel Breeze
+- **Database**: MySQL / SQLite (mendukung transaksi database relasional)
+- **Pustaka Tambahan**:
+  - **Leaflet.js** & **OpenStreetMap** (GIS)
+  - **Chart.js** (Visualisasi data produksi)
+  - **SweetAlert2** (Pop-up notifikasi dinamis)
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-## Laravel Sponsors
+## ⚙️ Petunjuk Instalasi & Menjalankan Proyek
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Ikuti langkah-langkah berikut untuk menjalankan proyek CokroTani di lingkungan lokal Anda:
 
-### Premium Partners
+### 1. Prasyarat (Prerequisites)
+Pastikan komputer Anda sudah terinstal:
+- PHP >= 8.2
+- Composer
+- Node.js & NPM
+- Database Server (MySQL/MariaDB, atau SQLite jika menggunakan bawaan)
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+### 2. Kloning Proyek & Instal Dependensi
+```bash
+# Masuk ke direktori proyek
+cd cokro-tani
 
-## Contributing
+# Instal dependensi PHP
+composer install
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+# Instal dependensi Javascript/CSS
+npm install
+```
 
-## Code of Conduct
+### 3. Konfigurasi Lingkungan (.env)
+Salin berkas `.env.example` menjadi `.env`:
+```bash
+cp .env.example .env
+```
+Buka berkas `.env` lalu sesuaikan konfigurasi database Anda. Jika menggunakan SQLite (bawaan default di konfigurasi):
+```env
+DB_CONNECTION=sqlite
+```
+*(Catatan: Jika menggunakan SQLite, pastikan untuk membuat berkas kosong database/database.sqlite terlebih dahulu jika belum ada)*
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 4. Setup Aplikasi & Migrasi Database
+Jalankan perintah berikut untuk menginisialisasi kunci aplikasi, melakukan migrasi struktur tabel, dan mengisi data sampel awal (seeders):
+```bash
+# Generate key aplikasi
+php artisan key:generate
 
-## Security Vulnerabilities
+# Migrasi tabel sekaligus seeder data sampel wilayah, user, dan hasil panen
+php artisan migrate --seed
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 5. Jalankan Server Pengembangan
+Jalankan server backend Laravel dan compiler aset frontend secara paralel:
+```bash
+# Menjalankan server backend
+php artisan serve
 
-## License
+# Menjalankan build aset frontend (Tailwind & Alpine)
+npm run dev
+```
+Akses aplikasi melalui peramban web di alamat `http://127.0.0.1:8000`.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+---
+
+## 🔐 Akun Akses Default (Data Sampel)
+
+Gunakan kredensial berikut untuk masuk ke dashboard sistem setelah melakukan seeding:
+
+| Peran (Role) | Email | Password | Wilayah Terkait |
+| --- | --- | --- | --- |
+| **Admin Provinsi** | `admin@gmail.com` | `password123` | Tingkat Provinsi (Jawa Timur) |
+| **Admin Wilayah** | `admin@pasuruan.go.id` | `password123` | Kota Pasuruan |
+| **Admin Wilayah** | `admin@lamongan.go.id` | `password123` | Kabupaten Lamongan |
+
+---
+
+## 📄 Lisensi
+
+Proyek CokroTani ini bersifat open-source di bawah lisensi [MIT License](LICENSE).
